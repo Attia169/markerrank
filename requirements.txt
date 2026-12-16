@@ -1,0 +1,11 @@
+numpy==2.4.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.10.9
+PyYAML==6.0.3
+
+# PyTorch. The runs used the CUDA 12.1 build on one NVIDIA GeForce RTX 3080 Ti.
+#   GPU:  pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+#   CPU:  pip install torch==2.5.1
+torch==2.5.1
