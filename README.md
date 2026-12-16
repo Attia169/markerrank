@@ -30,8 +30,7 @@ tissue label ranks above DeepFusionCDR on four separate measurements.
 | predictors/ | CDR-Lite, the structure-free baselines, the learner ladder |
 | recovery/ | the measurement itself, its intervals, and the ceiling |
 | figures/ | one script per figure |
-| data/ | the panel, the ceiling estimates, the fold definitions |
-| results/ | the tables and figures the paper cites |
+| data/ | the panel and the estimates of assay spread |
 
 recovery/main_recovery.py is where to start reading.
 
@@ -42,12 +41,6 @@ recovery/main_recovery.py is where to start reading.
 
 The PYTHONPATH line is needed because the pipeline is split by stage, and the
 predictor scripts read features, splits and omics from data_prep/.
-
-## Quickstart
-
-Redraw one figure from the shipped tables. No GPU, under five minutes:
-
-    python figures/fig4.py
 
 ## Full reproduction
 
