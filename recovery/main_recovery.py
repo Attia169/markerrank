@@ -255,6 +255,11 @@ if not seed_cols:
 PRED = {"OBSERVED": "y"}
 if "DeepFusionCDR" in W.columns:
     PRED["DFC"] = "DeepFusionCDR"
+EXTRA = [c for c in ["TissueMean", "DrugMean", "Ridge", "ElasticNet",
+                     "RandomForest", "GradBoost", "DeepTTA", "MLP",
+                     "LinearSVR", "RBFSVR"] if c in W.columns]
+for c in EXTRA:
+    PRED[c] = c
 for c in seed_cols:
     PRED[c] = c
 
@@ -378,11 +383,27 @@ log(run, f"{len(pairs)} pairs, {len(records)} pair-fold records, "
          f"{a.B:,} resamples, seed {a.seed}")
 
 # --------------------------------------------- one resample of cells per fold
+# The four folds are not a partition: 104 of the 319 cell lines appear in more
+# than one fold. Drawing each fold separately counts those cells as independent
+# twice over and narrows every interval. With MARKERRANK_CLUSTER_CELLS=1 the
+# draw is made once over the distinct cell lines and the SAME multiplicity is
+# carried into every fold that cell appears in, which is the cluster bootstrap.
+import os as _os
+_CLUSTER = _os.environ.get("MARKERRANK_CLUSTER_CELLS", "") == "1"
 rng = np.random.default_rng(a.seed)
 fold_cells, fold_draw = {}, {}
+if _CLUSTER:
+    allc = np.array(sorted(W.sid.unique()))
+    at = {c: i for i, c in enumerate(allc)}
+    gidx = rng.integers(0, len(allc), size=(a.B, len(allc)))
+    gmult = np.zeros((a.B, len(allc)), dtype=np.float32)
+    np.add.at(gmult, (np.repeat(np.arange(a.B), len(allc)), gidx.ravel()), 1.0)
 for f in sorted(W.fold.unique()):
     cells = np.array(sorted(W.sid[W.fold == f].unique()))
     fold_cells[f] = {c: i for i, c in enumerate(cells)}
+    if _CLUSTER:
+        fold_draw[f] = gmult[:, np.array([at[c] for c in cells])]
+        continue
     idx = rng.integers(0, len(cells), size=(a.B, len(cells)))
     # multiplicity of each cell in each resample: the same draw serves every pair
     # and every predictor in that fold
@@ -464,7 +485,7 @@ PP_b["CDR-Lite"] = {k: np.mean([PP_b[c][k] for c in seed_cols], axis=0)
                     for k in keys}
 
 REPORT = ["OBSERVED"] + (["PROBE"] if "PROBE" in PRED else []) + \
-         ["CDR-Lite"] + (["DFC"] if "DFC" in PRED else [])
+         ["CDR-Lite"] + (["DFC"] if "DFC" in PRED else []) + EXTRA
 
 
 def over(names, subset):

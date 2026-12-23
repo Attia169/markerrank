@@ -3,7 +3,7 @@
 cdrlite_recovery.py -- does CDR-Lite carry the marker signal the transformer loses?
 
 This trains CDR-Lite on the SAME cell-blind folds as the phaseA run and scores the
-SAME held-out cells, then puts its predictions through the SAME recovery test —
+SAME held-out cells, then puts its predictions through the SAME recovery test --
 same 21 drug-marker pairs, same within-tissue AUC, same strata. The only thing that
 differs from DeepFusionCDR's column is the model.
 
@@ -17,7 +17,7 @@ differs from DeepFusionCDR's column is the model.
       --out      ~/cdr_paper --dry-run
 
 Drop --dry-run to train. One model per fold, all drugs together, exactly as
-DeepFusionCDR is a single shared model — so this is a like-for-like comparison, not
+DeepFusionCDR is a single shared model -- so this is a like-for-like comparison, not
 the per-drug probe.
 
 Validation for early stopping is cell-blind too: 10% of the training cells of each

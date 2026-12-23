@@ -10,3 +10,4 @@ env/
 *.log
 *.tmp
 *:Zone.Identifier
+data/features/svm_matrix_gdsc2_550.csv
