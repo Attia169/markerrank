@@ -390,6 +390,8 @@ log(run, f"{len(pairs)} pairs, {len(records)} pair-fold records, "
 # carried into every fold that cell appears in, which is the cluster bootstrap.
 import os as _os
 _CLUSTER = _os.environ.get("MARKERRANK_CLUSTER_CELLS", "") == "1"
+_CLUSTER_NOTE = ("cell lines resampled as clusters, multiplicity carried into every fold"
+                 if _CLUSTER else "cell lines resampled independently within each fold")
 rng = np.random.default_rng(a.seed)
 fold_cells, fold_draw = {}, {}
 if _CLUSTER:
@@ -656,6 +658,7 @@ for k in allk:
     pair_rows.append(rec)
 
 say()
+say("Bootstrap: " + _CLUSTER_NOTE + ".")
 say("What the resampling does and does not cover: it resamples the held-out cell")
 say("lines, so it answers 'how much of this depends on which cells were held out'.")
 say("The panel itself is fixed and pre-specified, so no interval is placed on the")
