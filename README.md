@@ -36,6 +36,8 @@ recovery/main_recovery.py is where to start reading.
 
 ## Setup
 
+Tested on Python 3.13.
+
     pip install -r requirements.txt
     export PYTHONPATH=$PWD/data_prep:$PWD/lib:$PWD/predictors:$PWD/figures
 
