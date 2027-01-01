@@ -1,6 +1,6 @@
 # MarkerRank
 
-Code and data for *[paper title]*, Briefings in Bioinformatics (under review).
+Code and data for "Evaluating multi-omics drug response prediction models against known pharmacogenomic associations on held-out cell lines" (under review).
 
 A drug-response model is normally judged by how closely its predictions match a
 screen. This repository holds the code for a different measurement: given a
@@ -16,7 +16,7 @@ against a ceiling estimated from assay spread.
 | Panel | 87 marker-drug associations, 79 of them scored |
 | Predictors | 12, scored on identical held-out rows |
 | Protocols | random pairs, cell-blind, drug-disjoint, tissue-disjoint |
-| Attainable correlation | a band, not a point: assay spread between 1.17 and 1.33 |
+| Attainable correlation | a band, not a point, because assay spread is estimated at 1.17 to 1.33 in log units |
 
 Under the cell-blind protocol, a predictor reading nothing but a compound and a
 tissue label ranks above DeepFusionCDR on four separate measurements.
