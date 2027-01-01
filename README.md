@@ -82,8 +82,9 @@ The code predates the panel being renamed. Where an older comment says
 
 ## Licence
 
-Code under MIT, see LICENSE. The panel in data/ under CC BY 4.0.
+Code under MIT, see LICENSE. The panel in data/ and the per-pair predictions
+under CC0 1.0, matching the Zenodo deposit.
 
 ## Citing
 
-Cite the paper. Zenodo DOI to follow.
+Cite the paper. Data archived at Zenodo: https://doi.org/10.5281/zenodo.25571805
